@@ -74,33 +74,30 @@ img {
   </button>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
-
 <script>
 async function cair() {
   const button = document.getElementById('join');
 
   button.disabled = true;
-  button.textContent = 'Registrando...';
+  button.textContent = 'Só um instante...';
 
-  let total = 'ERRO NO CONTADOR';
+  let total = '—';
 
   try {
-    const counter = new Counter({
-      workspace: 'fabricio-petropoliss-team-6586',
-      accessToken: 'ut_c5onuWgHUKbOL7gdmPx45wLBjFXdOf6Yx2s7CMIZ',
-      debug: true,
-      timeout: 10000
-    });
+    const resposta = await fetch(
+      'https://countapi.mileshilliard.com/api/v1/hit/churras_correas_27122026'
+    );
 
-    const resultado = await counter.up('visitas');
+    if (!resposta.ok) {
+      throw new Error('Erro HTTP: ' + resposta.status);
+    }
 
-    total = Number(
-      resultado.data.up_count
-    ).toLocaleString('pt-BR');
+    const dados = await resposta.json();
+    total = Number(dados.value).toLocaleString('pt-BR');
 
   } catch (erro) {
-    console.error('Erro CounterAPI:', erro);
+    console.error('Erro no contador:', erro);
+    total = 'ERRO';
   }
 
   document.getElementById('page').innerHTML =
