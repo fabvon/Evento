@@ -81,29 +81,39 @@ async function cair() {
   button.disabled = true;
   button.textContent = 'Só um instante...';
 
-  let total = '—';
+  let total = null;
 
   try {
     const resposta = await fetch(
-      'https://countapi.mileshilliard.com/api/v1/hit/churras_correas_27122026'
+      'https://abacus.jasoncameron.dev/hit/churras-correas-27122026/confirmacoes',
+      { cache: 'no-store' }
     );
 
     if (!resposta.ok) {
-      throw new Error('Erro HTTP: ' + resposta.status);
+      throw new Error('HTTP ' + resposta.status);
     }
 
     const dados = await resposta.json();
-    total = Number(dados.value).toLocaleString('pt-BR');
+
+    if (typeof dados.value !== 'number') {
+      throw new Error('Resposta inválida do contador');
+    }
+
+    total = dados.value.toLocaleString('pt-BR');
 
   } catch (erro) {
     console.error('Erro no contador:', erro);
-    total = 'ERRO';
   }
 
   document.getElementById('page').innerHTML =
-    '<div id="resultado">' + total + ' PAPAPA!</div>' +
+    '<div id="resultado">' +
+    (total !== null ? total : '') +
+    ' PAPAPA!</div>' +
     '<img src="mqdefault.jpg" alt="">' +
-    '<p>Feliz Natal!</p>';
+    '<p>Feliz Natal!</p>' +
+    (total === null
+      ? '<small>Contador indisponível</small>'
+      : '');
 }
 </script>
 
