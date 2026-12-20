@@ -1,43 +1,105 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garanta sua vaga!</title>
+<title>Churras de fim de ano</title>
+
 <style>
-body{font-family:Arial;background:#14234a;color:#172033;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}
-main{background:white;padding:30px 24px;border-radius:20px;text-align:center;max-width:420px;width:100%;box-sizing:border-box}
-h1{font-size:38px;color:#14234a}
-button{background:#ffbf24;border:0;padding:17px;border-radius:10px;font-size:18px;font-weight:bold;width:100%;cursor:pointer}
-.counter{background:#f0f3fa;padding:18px;border-radius:12px;margin-top:25px}
-#count{font-size:36px;font-weight:bold;display:block;color:#203d83}
+body {
+  font-family: Arial, sans-serif;
+  background: #14234a;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+main {
+  background: white;
+  padding: 30px 24px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+h1 {
+  color: #14234a;
+  font-size: 34px;
+}
+
+button {
+  background: #ffbf24;
+  border: 0;
+  padding: 17px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+#resultado {
+  font-size: 34px;
+  font-weight: bold;
+  color: #14234a;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 24px auto 0;
+}
 </style>
 </head>
+
 <body>
+
 <main id="page">
-<h1>GARANTA SUA VAGA!</h1>
-<p>As vagas são limitadas! Garanta agora sua participação.</p>
-<button onclick="cair()">QUERO GARANTIR MINHA VAGA</button>
-<div class="counter">
-<span id="count">...</span>
-pessoas já caíram na pegadinha!
-</div>
+  <h1>CHURRAS DE FIM DE ANO</h1>
+  <p>Aqui em Correas, dia 27/12. Bora?</p>
+
+  <button id="join" onclick="cair()">
+    Eu vou!
+  </button>
 </main>
+
 <script>
-async function contar(){
-try{
-const r=await fetch('https://api.counterapi.dev/v1/evento/visitas/up');
-const d=await r.json();
-document.getElementById('count').textContent=Number(d.count).toLocaleString('pt-BR');
-}catch(e){
-document.getElementById('count').textContent='—';
+async function cair() {
+  const button = document.getElementById('join');
+  button.disabled = true;
+
+  let total = '—';
+
+  try {
+    const resposta = await fetch(
+      'https://api.counterapi.dev/v1/evento/visitas/up'
+    );
+
+    if (!resposta.ok) throw new Error();
+
+    const dados = await resposta.json();
+    total = Number(dados.count).toLocaleString('pt-BR');
+
+  } catch (erro) {
+    // Mantém o contador como — se houver falha.
+  }
+
+  document.getElementById('page').innerHTML =
+    '<div id="resultado">' + total + ' PAPAPA!</div>' +
+    '<img src="mqdefault.jpg" alt=""><br>Feliz Natal!';
 }
-}
-function cair(){
-document.getElementById('page').innerHTML=
-'<h1>VOCÊ CAIU!</h1><p>Não existe inscrição nenhuma. Era uma pegadinha!</p><p>Compartilhe com alguém e veja se também cai.</p>';
-}
-contar();
 </script>
+
 </body>
 </html>
