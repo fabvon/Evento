@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Churras de fim de ano</title>
+
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -16,6 +17,7 @@ body {
   padding: 20px;
   box-sizing: border-box;
 }
+
 main {
   background: white;
   padding: 30px 24px;
@@ -25,7 +27,12 @@ main {
   width: 100%;
   box-sizing: border-box;
 }
-h1 { color: #14234a; font-size: 34px; }
+
+h1 {
+  color: #14234a;
+  font-size: 34px;
+}
+
 button {
   background: #ffbf24;
   border: 0;
@@ -36,12 +43,17 @@ button {
   width: 100%;
   cursor: pointer;
 }
-button:disabled { opacity: .6; }
+
+button:disabled {
+  opacity: .6;
+}
+
 #resultado {
   font-size: 34px;
   font-weight: bold;
   color: #14234a;
 }
+
 img {
   display: block;
   width: 100%;
@@ -50,47 +62,53 @@ img {
 }
 </style>
 </head>
+
 <body>
+
 <main id="page">
   <h1>CHURRAS DE FIM DE ANO</h1>
   <p>Aqui em Correas, dia 27/12. Bora?</p>
-  <button id="join" onclick="cair()">Eu vou!</button>
+
+  <button id="join" onclick="cair()">
+    Eu vou!
+  </button>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
 
 <script>
 async function cair() {
   const button = document.getElementById('join');
+
   button.disabled = true;
   button.textContent = 'Registrando...';
 
-  let total = '—';
+  let total = 'ERRO NO CONTADOR';
 
   try {
-    const resposta = await fetch(
-      'https://api.counterapi.dev/v2/fabricio-petropoliss-team-6586/visitas/up',
-      {
-        method: 'GET',
-        headers: {
-          'Authorization': 'Bearer ut_c5onuWgHUKbOL7gdmPx45wLBjFXdOf6Yx2s7CMIZ'
-        }
-      }
-    );
+    const counter = new Counter({
+      workspace: 'fabricio-petropoliss-team-6586',
+      accessToken: 'ut_c5onuWgHUKbOL7gdmPx45wLBjFXdOf6Yx2s7CMIZ',
+      debug: true,
+      timeout: 10000
+    });
 
-    if (!resposta.ok) {
-      throw new Error('HTTP ' + resposta.status);
-    }
+    const resultado = await counter.up('visitas');
 
-    const dados = await resposta.json();
-    total = Number(dados.data.up_count).toLocaleString('pt-BR');
+    total = Number(
+      resultado.data.up_count
+    ).toLocaleString('pt-BR');
 
   } catch (erro) {
-    console.error('Erro no contador:', erro);
+    console.error('Erro CounterAPI:', erro);
   }
 
   document.getElementById('page').innerHTML =
     '<div id="resultado">' + total + ' PAPAPA!</div>' +
-    '<img src="mqdefault.jpg" alt=""><br>Feliz Natal!';
+    '<img src="mqdefault.jpg" alt="">' +
+    '<p>Feliz Natal!</p>';
 }
 </script>
+
 </body>
 </html>
